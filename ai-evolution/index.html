@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>나의 AI 진화 단계는?</title>
+<meta name="description" content="팀장님: 그래서 너는 AI 원시인이야, 미래인이야? 20문항 2분 테스트로 나의 AI 진화 단계 확인하기">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="우리팀 업무방">
+<meta property="og:title" content="나의 AI 진화 단계는? 원시인일까, 미래인일까">
+<meta property="og:description" content="팀장님: 그래서 너는 AI 원시인이야, 미래인이야? · 20문항 2분 테스트">
+<meta property="og:url" content="https://moolpaas81-ui.github.io/anipo/ai-evolution/">
+<meta property="og:image" content="https://moolpaas81-ui.github.io/anipo/ai-evolution/img/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#A9BDCE">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23FEE500'/%3E%3Cpath d='M14 22a8 8 0 0 1 8-8h20a8 8 0 0 1 8 8v14a8 8 0 0 1-8 8H30l-10 8v-8h0a8 8 0 0 1-6-8z' fill='%233d3300'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.19.0/dist/tabler-icons.min.css">
+<style>
+/* VOICE: 회사 단톡방의 웃픈 공감, 짧은 말풍선
+   IDEA: 인트로·문항·결과가 모두 한 업무 단톡방에서 오간다
+   PICTURE: 대화방 자체가 화면 전체, 결과는 공지 카드로 올라옴
+   COLOUR and TYPE: 하늘회색 대화 배경, 노랑 내 말풍선, 핫핑크 포인트 / Noto Sans KR
+   LAYOUT: 휴대폰 세로 한 열, 넓은 화면에서는 가운데 480px */
+:root{color-scheme:light dark;--page:light-dark(#dfe6ec,#0e1317);--room:#B2C7D9;--head:#A9BDCE;--yel:#FEE500;--pink:#D4537E;--ink:#1b1b1b}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--page);font:15px/1.5 "Noto Sans KR",system-ui,sans-serif;color:var(--ink);overflow:hidden}
+button{font:inherit;cursor:pointer}
+button:focus-visible{outline:3px solid var(--pink);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.app{position:relative;height:100dvh;max-width:480px;margin:0 auto;display:flex;flex-direction:column;background:var(--room);overflow:hidden}
+.hd{flex:none;background:var(--head);color:#1d2a35;display:flex;align-items:center;gap:8px;padding:10px 12px;font-weight:500;font-size:16px}
+.hd .n{color:#4a5d6c;font-weight:400}
+.hd i{font-size:22px}
+.hr{margin-left:auto;display:flex;gap:6px;align-items:center;font-size:13px;font-weight:400}
+.pill{border:1px solid #6f8494;border-radius:99px;padding:3px 11px;background:transparent;color:#1d2a35;min-height:30px;font-size:13px}
+.prog{font-weight:500;color:#1d2a35}
+.room{flex:1;overflow-y:auto;padding:12px 10px 10px;display:flex;flex-direction:column;gap:8px;scroll-behavior:smooth}
+.room>div{display:flex;flex-direction:column;gap:8px}
+.room>div:empty{display:none}
+.src{align-self:center;font-size:11px;color:#4a5d6c;text-align:center}
+</style>
+<div class="app" id="app">
+<div class="hd"><i class="ti ti-chevron-left" aria-hidden="true"></i><span>우리팀 업무방</span><span class="n">8</span><div class="hr" id="hr"></div></div>
+<div class="room" id="room" aria-live="polite"><div id="intro"></div><div id="qlog"></div><div id="res"></div></div>
+
+<style>
+.ln{display:flex;gap:7px;align-items:flex-start;animation:up .3s ease-out both}
+.still,.still *{animation:none!important}
+.ln.cont{padding-left:41px;margin-top:-4px}
+@keyframes up{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.av{flex:none;width:34px;height:34px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:18px;color:#fff}
+.who{font-size:12px;color:#3c4d5b;margin-bottom:3px}
+.row{display:flex;align-items:flex-end;gap:4px}
+.b{max-width:250px;padding:8px 11px;border-radius:4px 14px 14px 14px;background:#fff;color:var(--ink);font-size:15px;line-height:1.45;text-align:left}
+.cont .b{border-radius:14px}
+.b em{font-style:normal;color:#6b6b6b;font-size:13px}
+.b small{display:block;color:#555;font-size:13px;margin-top:4px;line-height:1.45}
+.b small b{color:var(--ink);font-weight:500}
+.qa{display:block;font-size:12px;color:#7F77DD;font-weight:500;margin-bottom:2px}
+.mine{justify-content:flex-end}
+.mine .b{background:var(--yel);border-radius:14px 4px 14px 14px}
+.mine .b em{color:#6b5a00}
+.mt{font-size:10px;color:#4a5d6c;white-space:nowrap;display:flex;flex-direction:column;align-items:flex-end}
+.mt b{color:#B8860B;font-weight:500}
+.ty{display:inline-flex;gap:3px;padding:11px 12px;background:#fff;border-radius:4px 14px 14px 14px}
+.ty span{width:6px;height:6px;border-radius:50%;background:#9aa7b2;animation:tb .8s infinite}
+.ty span:nth-child(2){animation-delay:.12s}.ty span:nth-child(3){animation-delay:.24s}
+@keyframes tb{50%{transform:translateY(-4px)}}
+.sys{align-self:center;font-size:12px;color:#fff;background:rgba(40,60,80,.38);border-radius:99px;padding:3px 12px;animation:up .3s both;text-align:center}
+.stamp{align-self:center;font-size:13px;font-weight:700;color:var(--pink);border:2px solid var(--pink);border-radius:8px;padding:2px 10px;background:#fff;transform:rotate(-4deg);animation:st .4s cubic-bezier(.2,1.6,.4,1) both}
+@keyframes st{from{opacity:0;transform:scale(2.2) rotate(-14deg)}to{opacity:1;transform:scale(1) rotate(-4deg)}}
+.punch{align-self:center;text-align:center;font-weight:700;line-height:1.25;color:#1d2a35;background:#fff;border-radius:16px;padding:6px 14px;margin:4px 0;animation:pg 1.1s cubic-bezier(.3,1.25,.5,1) both,pz .6s 1.2s ease-in-out 2 alternate}
+.punch small{display:block;font-size:.55em;color:#5b6b78;font-weight:500}
+.punch b{color:var(--pink)}
+@keyframes pg{0%{font-size:12px;opacity:0;background:rgba(40,60,80,.38);color:#fff}25%{font-size:12px;opacity:1;background:rgba(40,60,80,.38);color:#fff}100%{font-size:24px;opacity:1}}
+@keyframes pz{to{transform:scale(1.05)}}
+.still.punch{font-size:24px}
+.nt{align-self:center;width:94%;background:rgba(255,255,255,.94);border-radius:14px;padding:11px 13px;color:var(--ink);text-align:center;animation:up .35s both}
+.nk{font-size:12px;color:#5b6b78;display:flex;align-items:center;justify-content:center;gap:4px}
+.nv{font-size:32px;font-weight:700;line-height:1.15;color:var(--pink)}
+.ns{font-size:14px}
+</style>
+
+<style>
+.nc{align-self:center;width:96%;background:#fff;color:var(--ink);border-radius:16px;padding:14px 15px;animation:fl .65s cubic-bezier(.2,1.4,.4,1) both;transform-origin:center}
+@keyframes fl{from{opacity:0;transform:perspective(800px) rotateY(90deg) scale(.85)}to{opacity:1;transform:none}}
+.nc .nk{justify-content:flex-start}
+.nh{display:flex;align-items:center;gap:12px;margin:8px 0 6px}
+.ni{flex:none;width:56px;height:56px;border-radius:16px;background:var(--yel);color:#3d3300;display:flex;align-items:center;justify-content:center;font-size:32px}
+.ni.wb{animation:wb .5s .5s 2}@keyframes wb{25%{transform:rotate(-14deg)}75%{transform:rotate(14deg)}}
+.ni.gr{animation:gr .8s .4s cubic-bezier(.2,1.5,.4,1) both}@keyframes gr{from{transform:scale(.2) translateY(20px)}}
+.ni.sp{animation:sp .8s .4s ease-out both}@keyframes sp{from{transform:rotate(-360deg) scale(.3)}}
+.ni.rk{animation:rk .9s .4s cubic-bezier(.3,1.4,.5,1) both}@keyframes rk{from{transform:translateY(40px) rotate(20deg);opacity:0}}
+.ni.cr{animation:cr .8s .4s cubic-bezier(.3,1.6,.5,1) both}@keyframes cr{from{transform:translateY(-60px);opacity:0}}
+.tt{font-size:24px;font-weight:700;line-height:1.1}
+.typ{margin-left:auto;text-align:right;background:#fff6b0;border-radius:12px;padding:6px 10px;max-width:58%}
+.typ small{display:block;font-size:11px;color:#6b5a00}.typ b{display:block;font-size:16px;color:#3d3300}.typ span{display:block;font-size:11px;color:#6b5a00;line-height:1.35}
+.evo{display:flex;align-items:center;justify-content:space-between;gap:2px;margin:10px 0 4px;padding:8px 4px;background:#f4f6f8;border-radius:12px}
+.ev{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;color:#b9c2ca;font-size:10px;transition:color .2s,transform .25s}
+.ev i{font-size:22px;width:36px;height:36px;border-radius:50%;display:flex;align-items:center;justify-content:center;transition:background .2s}
+.ev span{white-space:nowrap}
+.ev.lit{color:#5b6b78}.ev.lit i{background:#fff6b0;color:#6b5a00}
+.ev.now{color:var(--pink);transform:scale(1.18);font-weight:700}.ev.now i{background:var(--yel);color:#3d3300;animation:ep .5s cubic-bezier(.2,1.6,.4,1)}
+@keyframes ep{from{transform:scale(.3)}}
+.ea{flex:none;color:#c9d0d6;font-size:12px}
+.sc{font-size:13px;color:#5b6b78;margin-top:3px}
+.sc b{font-size:16px;color:var(--pink)}
+.say{font-size:14px;margin:4px 0 10px;color:#333}
+.rw{display:grid;grid-template-columns:3.6em minmax(0,1fr) 2.6em;gap:7px;align-items:center;font-size:13px;margin:5px 0}
+.tk{height:9px;border-radius:99px;background:#eef1f4;overflow:hidden}
+.tk i{display:block;height:100%;width:0;background:#7a8a97;transition:width .6s cubic-bezier(.3,1.3,.5,1)}
+.tk i.lo{background:var(--pink)}
+.rw span:last-child{text-align:right;white-space:nowrap}
+.mm{margin-top:8px;display:grid;gap:5px}
+.mm div{font-size:13px;border-radius:10px;padding:6px 9px;text-align:left}
+.ok{background:#E1F5EE;color:#085041}.no{background:#FBEAF0;color:#72243E}.mid{background:#eef1f4;color:#333}
+.tb summary{font-size:14px;font-weight:500;cursor:pointer;list-style:none;display:flex;align-items:center;gap:6px;min-height:30px}
+.tb summary::-webkit-details-marker{display:none}
+.tr{display:grid;grid-template-columns:4.2em minmax(0,1fr);gap:8px;font-size:13px;padding:7px 8px;border-radius:8px;text-align:left}
+.tr b{font-weight:500;white-space:nowrap}
+.tr.me{background:var(--yel);color:#3d3300}
+.fx{position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:5}
+.cf{position:absolute;top:-14px;width:8px;height:12px;border-radius:2px;animation:fa linear forwards}
+@keyframes fa{to{transform:translateY(110vh) rotate(720deg)}}
+</style>
+
+<style>
+.bar{flex:none;background:#fff;padding:8px 10px calc(8px + env(safe-area-inset-bottom));min-height:60px;display:flex;align-items:center;gap:8px}
+.ip{flex:1;height:38px;border-radius:19px;background:#f2f2f2;color:#9a9a9a;font-size:14px;display:flex;align-items:center;padding:0 14px}
+.go{flex:1;height:48px;border:0;border-radius:12px;background:var(--pink);color:#fff;font-size:16px;font-weight:700;animation:br .9s ease-in-out infinite alternate}
+@keyframes br{to{transform:scale(1.03)}}
+.ch{flex:1;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
+.ch button{min-height:54px;border:1px solid #d6dbe0;border-radius:12px;background:#fff;color:var(--ink);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;padding:4px 2px;transition:transform .08s}
+.ch button b{font-size:18px;line-height:1}
+.ch button span{font-size:11px;color:#555;white-space:nowrap}
+.ch.wait{opacity:.55;pointer-events:none}
+.ch button:active,.ch button.on{background:var(--yel);border-color:#c9b500;transform:scale(.95)}
+.rb{flex:1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.rb button{min-height:46px;border-radius:12px;border:1px solid #d6dbe0;background:#fff;color:var(--ink);font-size:14px;font-weight:500}
+.rb .y{background:var(--yel);border-color:var(--yel);color:#3d3300}
+.toast{position:absolute;left:50%;bottom:84px;transform:translateX(-50%);background:rgba(30,40,50,.88);color:#fff;font-size:13px;padding:7px 14px;border-radius:99px;opacity:0;transition:opacity .2s;pointer-events:none;z-index:6;white-space:nowrap}
+.toast.on{opacity:1}
+</style>
+
+<style>
+.shot{container-type:inline-size;position:relative;aspect-ratio:4/3;border-radius:12px;overflow:hidden;margin:8px 0 6px;background:#d9d4c8}
+.shot img{width:100%;height:100%;object-fit:cover;display:block}
+.ov{position:absolute}
+.scr{display:flex;flex-direction:column;justify-content:center;gap:7%;padding:2% 9%}
+.scr i{display:block;height:7%;background:#b8c3cc;border-radius:2px;width:88%}
+.cur{position:absolute;left:52%;bottom:16%;width:1.6%;height:11%;background:#222;animation:cu 1s steps(1) infinite}
+@keyframes cu{50%{opacity:0}}
+.bub{background:#fff;color:#1b1b1b;font-size:4.2cqw;font-weight:700;padding:1.2cqw 3cqw;border-radius:99px;border:1px solid #9aa7b2;white-space:nowrap;animation:fl 1.6s ease-in-out infinite alternate}
+.bub::after{content:"";position:absolute;left:22%;bottom:-1.6cqw;width:3cqw;height:3cqw;background:#fff;border-right:1px solid #9aa7b2;border-bottom:1px solid #9aa7b2;transform:rotate(45deg)}
+.bub.th{font-size:3.5cqw}
+.bub.r::after{left:auto;right:22%}
+@keyframes fl{to{transform:translateY(-1.2cqw)}}
+.apill{background:#1d9e75;color:#fff;font-size:3.2cqw;font-weight:700;padding:.9cqw 2.4cqw;border-radius:99px;white-space:nowrap;animation:pl 1.2s ease-in-out infinite alternate}
+@keyframes pl{to{transform:scale(1.08)}}
+.sign{font-size:2cqw;font-weight:700;color:#534ab7;text-align:center;white-space:nowrap}
+.beach{left:3%;top:4%;width:31%;background:#fff;border-radius:2.4cqw;padding:1.2cqw;border:1px solid #bdb8e0;animation:fl 1.8s ease-in-out infinite alternate}
+.sea{position:relative;aspect-ratio:16/10;border-radius:1.4cqw;overflow:hidden;background:#b5d4f4}
+.sea .sun{position:absolute;left:10%;top:12%;width:16%;aspect-ratio:1;border-radius:50%;background:#fac775}
+.sea .sand{position:absolute;left:0;right:0;bottom:0;height:30%;background:#fae4b8;border-top:1.2cqw solid #85b7eb}
+.sea .phone{position:absolute;right:10%;top:8%;width:24%;height:84%;background:#222;border-radius:1cqw;padding:.6cqw}
+.sea .phone b{position:absolute;left:14%;right:14%;bottom:16%;height:24%;border-radius:.6cqw;background:#1d9e75;animation:pl .9s ease-in-out infinite alternate}
+.beach span{display:block;text-align:center;font-size:2.5cqw;font-weight:700;color:#534ab7;margin-top:.8cqw;white-space:nowrap}
+.aic{left:2%;bottom:3%;font-size:2.6cqw;background:rgba(0,0,0,.55);color:#fff;padding:.5cqw 1.8cqw;border-radius:99px}
+.thm{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:5px;margin:8px 0 4px}
+.thm div{font-size:11px;color:#5b6b78;text-align:center}
+.thm img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:6px;display:block;border:2px solid transparent}
+.thm .me img{border-color:var(--pink)}.thm .me{color:var(--pink);font-weight:700}
+.cr{font-size:11px;color:#5b6b78;margin-top:6px}
+.idb{margin-top:8px;width:100%;min-height:46px;border:0;border-radius:12px;background:var(--yel);color:#3d3300;font-size:15px;font-weight:700}
+.md{position:absolute;inset:0;z-index:10;background:rgba(15,20,25,.82);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:16px}
+.md img{max-width:100%;max-height:72%;border-radius:12px;background:#fff}
+.md p{color:#fff;font-size:14px;margin:0;text-align:center}
+.md .bs{display:flex;gap:8px;width:100%;max-width:360px}
+.md .bs a,.md .bs button{flex:1;min-height:44px;border-radius:12px;border:0;font-size:14px;font-weight:500;display:flex;align-items:center;justify-content:center;text-decoration:none}
+.md .bs a{background:var(--yel);color:#3d3300}.md .bs button{background:#fff;color:#1b1b1b}
+</style>
+<div class="bar" id="bar"></div>
+<div class="fx" id="fx"></div>
+<div class="toast" id="toast"></div>
+</div>
+
+<script>
+{
+const AREAS=[
+ {n:"질문력",ty:"질문 장인형",td:"AI가 알아듣게 말하는 사람",q:["무엇에 쓸 것인지 목적을 먼저 말한다","참고할 자료(파일, 메일, 데이터)를 함께 준다","원하는 결과 모양(표, 목차, 메일 문장 등)을 정해서 말한다","답이 엉뚱하면 무엇이 빠졌는지 짚어서 다시 묻는다"],
+  hi:"척척 알아듣게 묻는 질문 장인",lo:"말 안 해도 AI가 맞혀 주길 기도하는 사람",tip:"질문 앞에 \"목적은 ○○, 결과는 표로\" 붙이기"},
+ {n:"확인력",ty:"탐정형",td:"AI 말을 그대로 믿지 않는 사람",q:["AI가 준 숫자와 날짜를 원자료와 직접 맞춰 본다","내용의 출처가 어디인지 물어본다","확실하지 않은 내용은 '확인 안 됨'으로 표시해 달라고 한다","AI가 쓴 초안의 사실관계, 논리 오류, 빠진 내용을 직접 검토한다"],
+  hi:"AI의 숫자를 의심할 줄 아는 탐정",lo:"AI 답을 그대로 보내는 용감한 사람 (보고서 조심!)",tip:"보고서 내기 전 숫자 하나만 원자료와 맞춰 보기"},
+ {n:"도구력",ty:"장인형",td:"AI로 직접 결과물을 뽑아내는 사람",q:["AI로 문서, 표, 이미지 같은 결과물을 만든다","AI에게 엑셀 수식이나 간단한 코드를 물어 실무에 적용한다","오류가 나면 AI에게 보여 주고 해결한다","반복되는 일을 AI로 자동화해 실제로 쓴다"],
+  hi:"AI로 직접 뭔가 만들어 내는 사람",lo:"AI한테 말만 걸고 결과물은 안 뽑는 사람",tip:"엑셀 수식 하나를 AI에게 물어 직접 넣어 보기"},
+ {n:"적극력",ty:"탐험가형",td:"새 기능부터 써 보고 반론도 청하는 사람",q:["AI에게 '내가 빠뜨린 것이 없는지' 먼저 물어본다","AI의 결론에 반대 의견을 내 달라고 요청한다","중요한 답은 다른 AI나 다른 자료로 한 번 더 확인한다","새로운 AI 기능이나 활용법을 찾아 업무에 적용해 본다"],
+  hi:"먼저 반론을 요청하는 토론형 인간",lo:"AI가 시키기 전엔 움직이지 않는 사람",tip:"\"내가 빠뜨린 게 뭐야?\" 한 번 물어보기"},
+ {n:"정착력",ty:"기록왕형",td:"잘 된 방법을 남기고 나누는 사람",q:["자주 쓰는 질문을 저장해 두고 다시 쓴다","반복 업무의 순서를 정리해서 문서로 남긴다","동료가 따라 할 수 있도록 방법을 설명해 준다","AI 덕분에 줄어든 시간이나 실수를 대략이라도 적어 본다"],
+  hi:"방법을 저장해 두는 기록왕",lo:"좋은 방법을 찾아도 다음 주엔 잊는 사람",tip:"잘 된 질문 하나를 메모장에 저장하기"}
+];
+const TIERS=[
+ {min:20,n:"원시인",i:"ti-campfire",fx:"wb",say:"불(AI)을 처음 본 사람. 아직 막대기로 찔러 보는 중.",kim:"저도 같은 동굴 살아요 ㅎㅎ",
+  todo:"하루에 한 번 AI에게 업무 질문하기",rec:"메일 문장 다듬기, 긴 글 세 줄 요약, 모르는 용어 설명 듣기",easy:"\"이 메일 정중하게 고쳐줘\"처럼 한 줄로 시작하고, 마음에 안 들면 \"더 짧게\" 한 마디만 덧붙이기"},
+ {min:36,n:"농경인",i:"ti-plant-2",fx:"gr",say:"씨앗(질문)을 뿌리기 시작. 수확은 아직 들쭉날쭉.",kim:"오 농사는 시작하셨네요",
+  todo:"질문할 때 목적, 자료, 원하는 결과 모양을 함께 주기",rec:"회의록 정리, 보고서 목차 잡기, 엑셀 수식 물어보기",easy:"\"무엇에 쓸 건지 + 자료 붙여넣기 + 표로 정리해줘\"를 한 문장에 넣기"},
+ {min:52,n:"산업인",i:"ti-building-factory-2",fx:"sp",say:"기계(AI)는 돌릴 줄 아는 사람. 근데 불량품 검사는 아직.",kim:"공장은 잘 돌리시네요?",
+  todo:"AI 답을 그대로 쓰지 않고 한 번 확인하기",rec:"숫자·날짜를 원자료와 대조, 출처 물어보기, 반복 업무 하나 맡기기",easy:"답 끝에 \"확실하지 않은 내용은 따로 표시해줘\"를 붙이고, 제출 전 숫자 하나만 원본과 맞춰 보기"},
+ {min:68,n:"현대인",i:"ti-device-laptop",fx:"gr",say:"AI와 같이 출근하는 사람. 반복 업무를 맡기기 시작했네요.",kim:"주간보고 자동화 저도 알려주세요",
+  todo:"매주 반복되는 일을 자동화하기",rec:"엑셀 정리 자동화, 주간 보고 양식 만들기, 다른 AI로 교차 확인",easy:"\"내가 매주 하는 일은 이건데, 자동화 방법을 단계별로 알려줘\"라고 묻고 반대 의견도 요청하기"},
+ {min:84,n:"미래인",i:"ti-rocket",fx:"rk",say:"이미 2030년에서 출근한 사람. 밈으로 쓰기 아까운 점수입니다.",kim:"혹시 미래에서 오셨어요?",
+  todo:"잘 되는 방법을 저장하고 동료와 나누기",rec:"자주 쓰는 질문 모음, 업무 순서 문서화, 줄어든 시간 기록",easy:"잘 먹힌 질문을 메모장에 복사해 두고, 동료 한 명에게 5분만 시연해 보기"}
+];
+const LABELS=["전혀 없음","가끔","절반 정도","자주","항상"];
+const BOSS_LINE=["일단 하루에 한 번만 불(AI) 피워 봐","다음엔 씨앗에 거름(자료)도 같이 줘 봐","좋아. 근데 숫자는 원본이랑 맞춰 봤지?","이번 주 반복 업무 하나 자동화해 보자","다음 주 팀 교육 네가 해"];
+const Q=[];AREAS.forEach((a,ai)=>a.q.forEach((t,k)=>Q.push({ai,k,t})));
+
+const $=id=>document.getElementById(id);
+const room=$("room"),bar=$("bar"),hr=$("hr");
+const RM=matchMedia("(prefers-reduced-motion: reduce)").matches;
+let tm=[],instant=false,busy=false,cur=0,ans=new Array(Q.length).fill(0),lastCopy="",actx=null,soundOn=true;
+function ding(){if(!soundOn||instant||RM||!actx)return;try{const t=actx.currentTime;
+ [[520,1250,0,.09,.20],[900,1750,.11,.13,.24]].forEach(([f1,f2,d,len,vol])=>{const o=actx.createOscillator(),g=actx.createGain(),o2=actx.createOscillator(),g2=actx.createGain();
+  o.type="triangle";o.frequency.setValueAtTime(f1,t+d);o.frequency.exponentialRampToValueAtTime(f2,t+d+.035);
+  g.gain.setValueAtTime(0,t+d);g.gain.linearRampToValueAtTime(vol,t+d+.006);g.gain.exponentialRampToValueAtTime(.001,t+d+len);
+  o2.type="sine";o2.frequency.setValueAtTime(f2*2,t+d);g2.gain.setValueAtTime(vol*.25,t+d);g2.gain.exponentialRampToValueAtTime(.001,t+d+len*.6);
+  o.connect(g).connect(actx.destination);o2.connect(g2).connect(actx.destination);o.start(t+d);o2.start(t+d);o.stop(t+d+len+.02);o2.stop(t+d+len+.02)})}catch(e){}}
+function tone(f,t0,len,type,vol,f2){const o=actx.createOscillator(),g=actx.createGain();o.type=type||"triangle";o.frequency.setValueAtTime(f,t0);if(f2)o.frequency.exponentialRampToValueAtTime(f2,t0+len);g.gain.setValueAtTime(0,t0);g.gain.linearRampToValueAtTime(vol||.16,t0+.015);g.gain.exponentialRampToValueAtTime(.001,t0+len);o.connect(g).connect(actx.destination);o.start(t0);o.stop(t0+len+.05);return o}
+function whoosh(){if(!soundOn||RM||!actx)return;try{tone(260,actx.currentTime,.32,"sine",.12,1300)}catch(e){}}
+function fanfare(ti){if(!soundOn||RM||!actx)return;try{const t=actx.currentTime+.05;
+ if(ti===0){[392,370,349].forEach((f,i)=>tone(f,t+i*.28,.26,"sawtooth",.06));const o=tone(330,t+.84,.9,"sawtooth",.06);const l=actx.createOscillator(),lg=actx.createGain();l.frequency.value=6;lg.gain.value=9;l.connect(lg).connect(o.frequency);l.start(t+.84);l.stop(t+1.8);return}
+ const seq=[[523,659],[523,659,784],[523,659,784,1047],[523,659,784,1047,1319]][ti-1];
+ seq.forEach((f,i)=>tone(f,t+i*.11,.32,"triangle",.15));const e=t+seq.length*.11;
+ [seq[seq.length-1],seq[seq.length-1]*1.26,seq[seq.length-1]*1.5].slice(0,ti>=3?3:2).forEach(f=>tone(f,e,ti>=3?1.1:.6,"triangle",.09));
+ if(ti===4)[2093,2637,3136,2637].forEach((f,i)=>tone(f,e+.15+i*.09,.25,"sine",.05))}catch(e){}}
+function bell(){return `<button class="pill" id="mute" aria-label="알림음 ${soundOn?"끄기":"켜기"}"><i class="ti ${soundOn?"ti-bell-ringing":"ti-bell-off"}" aria-hidden="true"></i></button>`}
+function bindBell(){const m=$("mute");if(m)m.onclick=()=>{soundOn=!soundOn;m.outerHTML=bell();bindBell()}}
+
+const clearT=()=>{tm.forEach(clearTimeout);tm=[]};
+const later=(f,ms)=>{if(instant){f();return}tm.push(setTimeout(f,RM?0:ms))};
+const down=()=>requestAnimationFrame(()=>{room.scrollTop=room.scrollHeight});
+const now=()=>{const d=new Date();let h=d.getHours(),m=String(d.getMinutes()).padStart(2,"0");return(h<12?"오전 ":"오후 ")+((h%12)||12)+":"+m};
+function add(box,html){const t=document.getElementById("typ");if(t)t.remove();box.insertAdjacentHTML("beforeend",html);if(instant||RM)box.lastElementChild.classList.add("still");down()}
+const av=(c,ic)=>`<div class="av" style="background:${c}"><i class="ti ${ic}" aria-hidden="true"></i></div>`;
+const P={boss:["팀장님","#7F77DD","ti-user-star"],kim:["김대리","#1D9E75","ti-user"],park:["박주임","#BA7517","ti-user"]};
+const other=(p,t)=>`<div class="ln">${av(P[p][1],P[p][2])}<div><div class="who">${P[p][0]}</div><div class="row"><div class="b">${t}</div><div class="mt">${now()}</div></div></div></div>`;
+const cont=t=>`<div class="ln cont"><div class="row"><div class="b">${t}</div><div class="mt">${now()}</div></div></div>`;
+const me=t=>`<div class="ln row mine"><div class="mt"><b>1</b>${now()}</div><div class="b">${t}</div></div>`;
+const sys=t=>`<div class="sys">${t}</div>`;
+const typing=p=>`<div class="ln" id="typ">${av(P[p][1],P[p][2])}<div class="ty"><span></span><span></span><span></span></div></div>`;
+function count(el,n,ms){if(!el)return;if(RM||instant){el.textContent=n;return}const s=performance.now();const f=t=>{const p=Math.min((t-s)/ms,1);el.textContent=Math.round(n*(1-Math.pow(1-p,3)));if(p<1)requestAnimationFrame(f)};requestAnimationFrame(f)}
+function toast(t){const e=$("toast");e.textContent=t;e.classList.add("on");setTimeout(()=>e.classList.remove("on"),1800)}
+
+/* ---------- 인트로 ---------- */
+const statCard=(icon,label,id,suffix,line)=>`<div class="nt"><div class="nk"><i class="ti ${icon}" aria-hidden="true"></i>${label}</div><div class="nv"><span id="${id}">0</span>${suffix}</div><div class="ns">${line}</div></div>`;
+function intro(){
+ const box=$("intro");box.innerHTML="";clearT();
+ hr.innerHTML=bell()+`<button class="pill" id="skip">건너뛰기</button>`;$("skip").onclick=skipIntro;bindBell();
+ add(box,sys("팀장님이 나님을 우리팀 업무방에 초대했습니다"));
+ bar.innerHTML=`<div class="ip">메시지 입력</div><i class="ti ti-send" aria-hidden="true" style="font-size:20px;color:#9a9a9a"></i>`;
+ const steps=[
+  [0,()=>add(box,typing("boss"))],
+  [300,()=>{add(box,other("boss","이거 AI로 해봐"));ding()}],
+  [750,()=>add(box,cont("AI 돌리면 금방이잖아"))],
+  [1400,()=>add(box,me("네? <em>(검색용으로만 쓰고 있는데…)</em>"))],
+  [2050,()=>{add(box,other("kim","네? <em>(AI 안 쓰는데요…)</em>"));ding()}],
+  [2650,()=>{add(box,other("park","네! <em>(3시간째 프롬프트 수정 중…)</em>"));ding()}],
+  [3350,()=>{add(box,statCard("ti-speakerphone","공지 · 직장인 AI 사용률","s1","%","10명 중 9명은 이미 업무에 AI를 씁니다"));count($("s1"),87,700)}],
+  [4300,()=>{add(box,statCard("ti-alert-triangle","공지 · 직장인 속마음","s2","%","\"안 배우면 뒤처질 것 같다\""));count($("s2"),70,700)}],
+  [5150,()=>add(box,`<div class="punch"><small>근데…</small>쓰는 것과 <b>잘 쓰는 건</b><br>다르죠</div>`)],
+  [6700,()=>add(box,other("boss","그래서 너는 AI 원시인이야, 미래인이야?"))],
+  [7300,()=>{add(box,`<div class="src">수치 출처: 엠브레인 트렌드모니터 직장인 1,000명 조사(2026.7 보도, 86.9%) · 딜 직장인 1,000명 조사(지디넷코리아 2026.5 보도, 약 70%)</div>`);
+   hr.innerHTML="";bar.innerHTML=`<button class="go" id="start">나의 AI 진화 단계 확인하기 · 20문항 2분</button>`;$("start").onclick=startQuiz}]
+ ];
+ steps.forEach(s=>later(s[1],s[0]));
+}
+function skipIntro(){clearT();instant=true;$("intro").innerHTML="";intro();instant=false}
+
+/* ---------- 문항 ---------- */
+function setHead(){hr.innerHTML=`<span class="prog">${Math.min(cur+1,Q.length)} / ${Q.length}</span>`+(cur>0?`<button class="pill" id="undo">이전</button>`:"");if(cur>0)$("undo").onclick=undo}
+function chips(){bar.innerHTML=`<div class="ch">${LABELS.map((l,i)=>`<button data-v="${i+1}" aria-label="${i+1}점 ${l}"><b>${i+1}</b><span>${l}</span></button>`).join("")}</div>`;
+ bar.querySelectorAll("button").forEach(b=>b.onclick=()=>answer(+b.dataset.v))}
+const qText=i=>`<span class="qa">${AREAS[Q[i].ai].n} · Q${i+1}</span>${Q[i].t}`;
+function startQuiz(){clearT();cur=0;ans.fill(0);$("qlog").innerHTML="";$("res").innerHTML="";
+ add($("qlog"),sys("AI 진화 테스트 시작! 최근 3개월 동안 <b>실제로 한 행동</b> 기준으로 답해 주세요"));ask()}
+function ask(){busy=true;setHead();const box=$("qlog");
+ add(box,typing("boss"));
+ later(()=>{add(box,other("boss",qText(cur)));chips();busy=false},450)}
+function answer(v){if(busy)return;busy=true;ans[cur]=v;const box=$("qlog");
+ bar.querySelectorAll("button").forEach(b=>b.classList.toggle("on",+b.dataset.v===v));const c=bar.querySelector(".ch");if(c)c.classList.add("wait");
+ add(box,me(`<b>${v}</b> · ${LABELS[v-1]}`));
+ const q=Q[cur],areaDone=q.k===3,areaName=AREAS[q.ai].n;
+ if(areaDone)later(()=>add(box,`<div class="stamp">${areaName} 완료 ✓</div>`),150);
+ cur++;
+ if(cur<Q.length)later(ask,areaDone?650:300);else later(finish,400)}
+function undo(){if(busy||cur===0)return;clearT();cur--;ans[cur]=0;
+ instant=true;const box=$("qlog");box.innerHTML="";add(box,sys("AI 진화 테스트 시작! 최근 3개월 동안 <b>실제로 한 행동</b> 기준으로 답해 주세요"));
+ for(let i=0;i<cur;i++){add(box,other("boss",qText(i)));add(box,me(`<b>${ans[i]}</b> · ${LABELS[ans[i]-1]}`));if(Q[i].k===3)add(box,`<div class="stamp">${AREAS[Q[i].ai].n} 완료 ✓</div>`)}
+ add(box,other("boss",qText(cur)));instant=false;setHead();chips();busy=false}
+
+/* ---------- 결과 ---------- */
+function calc(){const sums=AREAS.map((a,ai)=>Q.reduce((s,q,i)=>s+(q.ai===ai?ans[i]:0),0));const total=sums.reduce((a,b)=>a+b,0);let ti=0;TIERS.forEach((t,i)=>{if(total>=t.min)ti=i});
+ const mx=Math.max(...sums),tops=sums.map((v,i)=>v===mx?i:-1).filter(i=>i>=0);
+ const type=tops.length===5?{ty:"올라운더형",td:"모든 영역이 고르게 같은 사람"}:AREAS[tops[0]];
+ return{sums,total,ti,type}}
+function finish(){hr.innerHTML=`<span class="prog">분석 중</span>`;bar.innerHTML=`<div class="ip">팀장님이 결과를 확인하고 있어요…</div>`;
+ const box=$("qlog");add(box,sys("나님이 AI 진화 테스트를 완료했습니다"));
+ add(box,`<div class="sys" id="anal">AI가 당신을 분석 중…</div>`);
+ ["질문 습관 스캔 중…","확인력 측정 중…","진화 단계 판정 중…"].forEach((t,k)=>later(()=>{const e=$("anal");if(e)e.textContent=t},450+k*400));
+ {const {ti}=calc();const im=new Image();im.src=`img/s${ti+1}.webp`}
+ later(reveal,1700)}
+function confetti(){const c=["#D4537E","#FEE500","#378ADD","#1D9E75","#7F77DD"];let h="";for(let k=0;k<60;k++)h+=`<span class="cf" style="left:${Math.random()*100}%;background:${c[k%5]};animation-duration:${1.8+Math.random()*1.6}s;animation-delay:${Math.random()*.6}s"></span>`;$("fx").innerHTML=h;setTimeout(()=>{$("fx").innerHTML=""},4200)}
+const OV=[
+ `<div class="ov scr" style="left:68.4%;top:25.4%;width:19.6%;height:23.6%"><i></i><i></i><i style="width:66%"></i><i style="width:80%"></i><i style="width:36%"></i><b class="cur"></b></div>`,
+ `<div class="ov bub" style="left:52%;top:12%">뭐 찾아줘</div>`,
+ `<div class="ov bub th" style="left:31%;top:5%">자동화… 어떻게 하지?</div>`,
+ `<div class="ov apill" style="left:67%;top:13%">자동 처리 중</div>`,
+ `<div class="ov sign" style="left:45.3%;top:54.6%;width:7.4%">휴가 중</div><div class="ov beach"><div class="sea"><i class="sun"></i><i class="sand"></i><i class="phone"><b></b></i></div><span>해변에서 승인 중</span></div>`];
+const shot=i=>`<div class="shot"><img src="img/s${i+1}.webp" alt="${TIERS[i].n} 단계 장면" decoding="async">${OV[i]}<span class="ov aic">AI 생성 이미지</span></div>`;
+let dl=null;try{if(window.claude&&typeof window.claude.use==="function")window.claude.use("downloads").then(n=>{dl=n}).catch(()=>{})}catch(e){}
+const CREDIT="단계별 이미지는 AI(ChatGPT, Gemini)로 생성했습니다.";
+function rr(c,x,y,w,h,r){c.beginPath();c.moveTo(x+r,y);c.arcTo(x+w,y,x+w,y+h,r);c.arcTo(x+w,y+h,x,y+h,r);c.arcTo(x,y+h,x,y,r);c.arcTo(x,y,x+w,y,r);c.closePath()}
+async function makeCard(){
+ const {sums,total,ti,type}=calc();const t=TIERS[ti];const F='"Noto Sans KR",system-ui,sans-serif';
+ try{await document.fonts.load('700 30px "Noto Sans KR"');await document.fonts.load('400 20px "Noto Sans KR"')}catch(e){}
+ const img=new Image();img.src=`img/s${ti+1}.webp`;try{await img.decode()}catch(e){}
+ const S=1.5,W=720,H=1300,cv=document.createElement("canvas");cv.width=W*S;cv.height=H*S;const c=cv.getContext("2d");c.scale(S,S);
+ c.fillStyle="#e9edf1";c.fillRect(0,0,W,H);
+ c.save();rr(c,30,30,660,1240,36);c.fillStyle="#fff";c.fill();c.clip();
+ c.fillStyle="#FEE500";c.fillRect(30,30,660,145);c.restore();
+ rr(c,315,46,90,16,8);c.fillStyle="#fff";c.fill();c.strokeStyle="#d9c600";c.lineWidth=1;c.stroke();
+ c.textAlign="center";c.fillStyle="#6b5a00";c.font=`400 21px ${F}`;c.fillText("우리팀 업무방 · AI 진화 연구소",360,104);
+ c.fillStyle="#3d3300";c.font=`700 38px ${F}`;c.fillText("AI 진화 인증 사원증",360,150);
+ c.save();rr(c,62,198,596,447,20);c.clip();if(img.naturalWidth)c.drawImage(img,62,198,596,447);else{c.fillStyle="#ddd";c.fillRect(62,198,596,447)}
+ c.font=`500 17px ${F}`;const lw=c.measureText("AI 생성 이미지").width+26;rr(c,74,605,lw,30,15);c.fillStyle="rgba(0,0,0,.55)";c.fill();c.fillStyle="#fff";c.textAlign="left";c.fillText("AI 생성 이미지",87,626);c.restore();
+ rr(c,62,198,596,447,20);c.strokeStyle="#f0e6a0";c.lineWidth=4;c.stroke();
+ c.textAlign="left";c.fillStyle="#1b1b1b";c.font=`700 62px ${F}`;c.fillText(t.n,62,732);
+ c.fillStyle="#888";c.font=`400 21px ${F}`;c.fillText(`AI 진화 ${ti+1}단계 / 5단계 · `,64,770);const w0=c.measureText(`AI 진화 ${ti+1}단계 / 5단계 · `).width;c.fillStyle="#D4537E";c.font=`700 21px ${F}`;c.fillText(type.ty,64+w0,770);
+ c.textAlign="right";c.fillStyle="#D4537E";c.font=`700 60px ${F}`;c.fillText(String(total),572,730);
+ c.fillStyle="#888";c.font=`400 21px ${F}`;c.fillText("/ 100점",658,730);
+ const sw=(596-4*8)/5;TIERS.forEach((x,i)=>{rr(c,62+i*(sw+8),796,sw,12,6);c.fillStyle=i<ti?"#FEE500":i===ti?"#D4537E":"#eeeeee";c.fill();
+  c.textAlign="center";c.font=`${i===ti?700:400} 16px ${F}`;c.fillStyle=i===ti?"#D4537E":"#9aa3ab";c.fillText(x.n,62+i*(sw+8)+sw/2,834)});
+ AREAS.forEach((a,i)=>{const y=876+i*34;c.textAlign="left";c.fillStyle="#555";c.font=`400 19px ${F}`;c.fillText(a.n,62,y+6);
+  rr(c,150,y-6,440,12,6);c.fillStyle="#f0f0f0";c.fill();const w=Math.max(12,440*sums[i]/20);rr(c,150,y-6,w,12,6);c.fillStyle=sums[i]/4<3?"#D4537E":"#8a96a3";c.fill();
+  c.textAlign="right";c.fillStyle="#555";c.fillText(`${sums[i]}/20`,658,y+6)});
+ rr(c,62,1038,596,98,16);c.fillStyle="#FBEAF0";c.fill();c.textAlign="left";c.fillStyle="#72243E";
+ c.font=`700 23px ${F}`;c.fillText(ti<4?`다음 진화(${TIERS[ti+1].n})까지 ${TIERS[ti+1].min-total}점`:"최고 단계 달성! 이제 퍼뜨릴 차례",82,1077);
+ c.font=`400 20px ${F}`;let m="미션: "+t.todo;while(c.measureText(m).width>556)m=m.slice(0,-2)+"…";c.fillText(m,82,1112);
+ const d=new Date(),ds=`${d.getFullYear()}.${String(d.getMonth()+1).padStart(2,"0")}.${String(d.getDate()).padStart(2,"0")}`,id=`AI-${ds.replace(/\./g,"")}-${String(total).padStart(3,"0")}`;
+ c.fillStyle="#888";c.font=`400 17px ${F}`;c.fillText("발급일",62,1176);c.fillText("ID No.",62,1202);c.fillStyle="#333";c.font=`500 17px ${F}`;c.fillText(ds,124,1176);c.fillText(id,124,1202);
+ let bx=62;const pat=[2,1,3,1,1,2,1,3,2,1,1,2,3,1,2,1,1,3,1,2,2,1,3,1,1,2,1,2,3,1,1,2,1,3,1,2,1,1,2,3,1,2,2,1,3,1];pat.forEach((w,i)=>{if(i%2===0){c.fillStyle="#222";c.fillRect(bx,1214,w*2,30)}bx+=w*2+1.5});
+ c.save();c.translate(606,1196);c.rotate(-14*Math.PI/180);c.beginPath();c.arc(0,0,48,0,Math.PI*2);c.strokeStyle="#D4404A";c.lineWidth=4;c.stroke();
+ c.textAlign="center";c.fillStyle="#D4404A";c.font=`500 15px ${F}`;c.fillText("AI 진화",0,-14);c.font=`700 27px ${F}`;c.fillText("인증",0,15);c.font=`500 14px ${F}`;c.fillText("연구소장",0,34);c.restore();
+ c.textAlign="left";c.fillStyle="#a4abb2";c.font=`400 14px ${F}`;c.fillText(CREDIT,62,1262-2);
+ let url="";try{url=cv.toDataURL("image/jpeg",.9)}catch(e){}
+ const md=document.createElement("div");md.className="md";md.innerHTML=url?`<img src="${url}" alt="AI 진화 인증 사원증"><p>이미지를 길게 눌러 저장하세요<br><small style="opacity:.75">카톡 안에서 저장이 안 되면 오른쪽 위 메뉴에서 "다른 브라우저로 열기"</small></p><div class="bs"><a href="${url}" download="AI진화사원증.jpg" id="mdd">파일로 받기</a><button id="mdx">닫기</button></div>`:`<p>이미지를 만들지 못했어요. 화면을 캡처해 주세요</p><div class="bs"><button id="mdx">닫기</button></div>`;
+ $("app").appendChild(md);$("mdx").onclick=()=>md.remove();
+ const dd=$("mdd");if(dd)dd.onclick=e=>{if(!dl)return;e.preventDefault();
+  cv.toBlob(bl=>{dl.save({filename:"AI진화사원증.jpg",data:bl}).then(()=>toast("저장했어요")).catch(er=>{toast(er&&er.code==="declined"?"저장을 취소했어요":"여기선 파일 저장이 막혀 있어요. 이미지를 길게 눌러 저장하세요")})},"image/jpeg",.9)};
+}
+function reveal(){
+ clearT();const box=$("res");box.innerHTML="";const {sums,total,ti,type}=calc();const t=TIERS[ti];
+ hr.innerHTML=`<span class="prog">결과 공개</span>`;bar.innerHTML="";
+ const memes=[];AREAS.forEach((a,i)=>{const av=sums[i]/4;if(av>=4)memes.push(["ok","✓ "+a.n+": "+a.hi]);else if(av<3)memes.push(["no","! "+a.n+": "+a.lo])});
+ if(!memes.length)memes.push(["mid","모든 영역이 고르게 보통. 하나만 골라 집중 공략!"]);
+ add(box,`<div class="nc"><div class="nk"><i class="ti ti-speakerphone" aria-hidden="true"></i>공지 · AI 진화 단계 판정</div>
+  <div class="evo">${TIERS.map((x,i)=>`<div class="ev" id="ev${i}"><i class="ti ${x.i}" aria-hidden="true"></i><span>${x.n}</span></div>`).join('<i class="ti ti-chevron-right ea" aria-hidden="true"></i>')}</div>
+  ${shot(ti)}
+  <div class="nh"><div><div class="tt">${t.n}</div><div class="sc">총점 <b id="tot">0</b> / 100</div></div><div class="typ"><small>AI 활용 유형</small><b>${type.ty}</b><span>${type.td}</span></div></div>
+  <div class="say">${t.say}</div>
+  ${AREAS.map((a,i)=>`<div class="rw"><span>${a.n}</span><span class="tk"><i id="g${i}" class="${sums[i]/4<3?"lo":""}"></i></span><span>${sums[i]}/20</span></div>`).join("")}
+  <div class="mm">${memes.map(m=>`<div class="${m[0]}">${m[1]}</div>`).join("")}</div></div>`);
+ TIERS.forEach((x,i)=>{if(i<=ti)later(()=>{const e=$("ev"+i);if(e){e.classList.add("lit");if(i===ti)e.classList.add("now")}},250+i*230)});
+ whoosh();later(()=>fanfare(ti),450);
+ count($("tot"),total,900);
+ AREAS.forEach((a,i)=>later(()=>{const g=$("g"+i);if(g)g.style.width=sums[i]/20*100+"%"},350+i*160));
+ if(ti>=3&&!RM)later(confetti,500);
+ later(()=>add(box,other("kim",t.kim)),1900);
+ later(()=>add(box,other("boss",`${BOSS_LINE[ti]}<small><b>해볼 것</b> ${t.todo}</small><small><b>추천</b> ${t.rec}</small><small><b>쉬운 방법</b> ${t.easy}</small>`)),2700);
+ const weak=AREAS.map((a,i)=>[sums[i],i]).filter(x=>x[0]/4<3).sort((a,b)=>a[0]-b[0]);
+ if(weak.length)later(()=>add(box,other("park",`약한 영역 처방 드려요${weak.map(w=>`<small><b>${AREAS[w[1]].n}</b> ${AREAS[w[1]].tip}</small>`).join("")}`)),3500);
+ later(()=>{add(box,`<div class="nt tb"><details><summary><i class="ti ti-list" aria-hidden="true"></i>전체 진화 단계 보기</summary>
+  <div class="thm">${TIERS.map((x,i)=>`<div class="${i===ti?"me":""}"><img src="img/s${i+1}t.webp" alt="${x.n}" loading="lazy">${x.n}</div>`).join("")}</div>
+  ${TIERS.map((x,i)=>`<div class="tr${i===ti?" me":""}"><b>${x.min}~${i<4?TIERS[i+1].min-1:100}</b><span>${x.n} · ${x.todo}${i===ti?" (나)":""}</span></div>`).join("")}<div class="cr">${CREDIT}<br>재미로 보는 자가진단입니다. 인사평가 등 업무 평가에는 쓰지 마세요.</div></details></div>`);
+  add(box,`<div class="nt"><div class="nk"><i class="ti ti-id-badge-2" aria-hidden="true"></i>공지 · 사원증 발급</div><div class="ns">AI 진화 인증 사원증이 발급되었습니다</div><button class="idb" id="idb"><i class="ti ti-download" aria-hidden="true"></i> 사원증 이미지로 저장</button></div>`);$("idb").onclick=makeCard;
+  hr.innerHTML=bell();bindBell();
+  bar.innerHTML=`<div class="rb"><button class="y" id="cp"><i class="ti ti-copy" aria-hidden="true"></i> 결과 복사</button><button id="rv"><i class="ti ti-player-play" aria-hidden="true"></i> 다시 공개</button><button id="ag"><i class="ti ti-refresh" aria-hidden="true"></i> 다시 하기</button></div>`;
+  $("cp").onclick=copy;$("rv").onclick=reveal;$("ag").onclick=startQuiz},weak.length?4100:3400);
+ lastCopy=`[나의 AI 진화 단계] ${t.n} · ${type.ty} (총점 ${total}/100)\n${AREAS.map((a,i)=>a.n+" "+sums[i]+"/20").join(" · ")}\n${memes.map(m=>m[1]).join("\n")}\n\n다음 단계: ${t.todo}\n추천: ${t.rec}\n쉬운 방법: ${t.easy}`+(weak.length?`\n약한 영역 처방: ${weak.map(w=>AREAS[w[1]].n+" - "+AREAS[w[1]].tip).join(" / ")}`:"");
+}
+async function copy(){try{await navigator.clipboard.writeText(lastCopy);toast("복사했어요. 단톡방에 붙여 넣어 보세요")}catch(e){toast("복사가 막혀 있어요. 화면을 캡처해 주세요")}}
+
+function gate(){add($("intro"),sys("팀장님이 나님을 우리팀 업무방에 초대했습니다"));
+ bar.innerHTML=`<button class="go" id="enter"><i class="ti ti-bell-ringing" aria-hidden="true"></i> 업무방 입장하기</button>`;
+ $("enter").onclick=()=>{try{actx=new (window.AudioContext||window.webkitAudioContext)();actx.resume()}catch(e){actx=null}intro()}}
+document.addEventListener("keydown",e=>{const b=bar.querySelector(`.ch button[data-v="${e.key}"]`);if(b)b.click()});
+gate();
+}
+</script>
+</body>
+</html>
